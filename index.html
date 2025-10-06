@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Discord Bot Dashboard</title></head>
+<body>
+<h1>Discord Bot Dashboard</h1>
+<form method="POST">
+Spam Limit: <input type="number" name="spam_limit" value="{{ data.get('SPAM_LIMIT',5) }}"><br>
+Spam Interval: <input type="number" name="spam_interval" value="{{ data.get('SPAM_INTERVAL',5) }}"><br>
+Mute Duration: <input type="number" name="mute_duration" value="{{ data.get('MUTE_DURATION',60) }}"><br>
+Raid Join Limit: <input type="number" name="raid_limit" value="{{ data.get('RAID_JOIN_LIMIT',5) }}"><br>
+Raid Interval: <input type="number" name="raid_interval" value="{{ data.get('RAID_INTERVAL',10) }}"><br>
+Log Channel: <input type="text" name="log_channel" value="{{ data.get('log_channel','security-logs') }}"><br>
+<button type="submit">Save Settings</button>
+</form>
+
+<h2>Bad Words</h2>
+<form method="POST" action="/add_badword">
+<input type="text" name="badword" placeholder="Add bad word">
+<button type="submit">Add</button>
+</form>
+<ul>
+{% for word in data.get('bad_words',[]) %}
+<li>{{ word }} <a href="/remove_badword/{{ word }}">Remove</a></li>
+{% endfor %}
+</ul>
+</

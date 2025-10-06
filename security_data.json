@@ -1,0 +1,11 @@
+{
+    "bad_words": ["badword1"],
+    "muted_users": {},
+    "warnings": {},
+    "SPAM_LIMIT": 5,
+    "SPAM_INTERVAL": 5,
+    "MUTE_DURATION": 60,
+    "RAID_JOIN_LIMIT": 5,
+    "RAID_INTERVAL": 10,
+    "log_channel": "security-logs"
+}
